@@ -258,7 +258,7 @@ export default function CaseStudyContent() {
               href="/#pricing"
               className="rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-2 text-sm font-semibold text-slate-950 transition-all hover:shadow-lg hover:shadow-amber-500/25 hover:brightness-110"
             >
-              Start Free Trial
+              Start Free
             </Link>
           </div>
         </div>
@@ -661,7 +661,7 @@ export default function CaseStudyContent() {
                 href="/#pricing"
                 className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-3.5 font-display text-base font-semibold text-slate-950 transition-all hover:shadow-xl hover:shadow-amber-500/25 hover:brightness-110"
               >
-                Start Free Trial
+                Start Free
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link

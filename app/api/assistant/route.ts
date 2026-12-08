@@ -48,7 +48,6 @@ export async function POST(req: NextRequest) {
 
   const contents: any[] = (hist ?? []).slice(-20).map((m: any) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
   contents.push({ role: "user", parts: [{ text }] });
-  await recordAiUse(email);
   await supabase.from("assistant_messages").insert({ user_email: email, role: "user", content: text });
 
   const model = genAI.getGenerativeModel({ model: MODEL, systemInstruction: systemPrompt(profile), tools: [{ functionDeclarations: toolDeclarations as any }] });
@@ -76,6 +75,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "The assistant is temporarily unavailable. Try again." }, { status: 502 });
   }
 
+  await recordAiUse(email); // só cobra da cota quando houve resposta
   const mutating = actions.filter((a) => !a.tool.startsWith("list_"));
   await supabase.from("assistant_messages").insert({ user_email: email, role: "assistant", content: reply, tool_calls: mutating });
   return NextResponse.json({ reply, actions: mutating });

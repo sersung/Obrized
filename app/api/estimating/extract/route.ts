@@ -1,4 +1,4 @@
-import { requireAi, recordAiUse } from "@/lib/plans";
+import { withAi } from "@/lib/plans";
 import { NextRequest } from "next/server";
 import { genAI, MODEL, FunctionCallingMode } from "@/lib/gemini";
 import { ESTIMATING_SYSTEM_PROMPT, ESTIMATING_USER_PROMPT } from "@/lib/prompts/estimating";
@@ -7,10 +7,7 @@ function sse(data: object) {
   return `data: ${JSON.stringify(data)}\n\n`;
 }
 
-export async function POST(req: NextRequest) {
-  const gate = await requireAi();
-  if ("error" in gate) return gate.error;
-  await recordAiUse(gate.ent.email);
+async function handle(req: NextRequest) {
   const formData = await req.formData();
   const file = formData.get("file") as File;
   const projectName = formData.get("projectName") as string;
@@ -131,3 +128,5 @@ export async function POST(req: NextRequest) {
     },
   });
 }
+
+export const POST = withAi(handle);

@@ -95,12 +95,12 @@ export default function LandingPage() {
         tier: lang === "PT" ? "Plano Pro" : lang === "ES" ? "Plan Pro" : lang === "FR" ? "Forfait Pro" : "Pro Plan",
         price: isAnnually ? "$159 CAD / mo" : "$189 CAD / mo",
         desc: lang === "EN" 
-          ? "For small to medium GCs and specialty contractors requiring unlimited projects, unlimited AI takeoffs, voice logs, and NBC compliance checks."
+          ? "For GCs and specialty contractors who need unlimited projects and a high-volume AI assistant (1,500 messages/mo)."
           : lang === "FR"
-          ? "Pour les entrepreneurs généraux et spécialisés nécessitant des projets illimités, des analyses d'IA illimitées et la conformité NBC."
+          ? "Pour les entrepreneurs ayant besoin de projets illimités et d'un assistant IA (1 500 messages/mois)."
           : lang === "PT"
-          ? "Para GCs de pequeno e médio porte e subempreiteiros que exigem projetos ilimitados, análises de plantas ilimitadas por IA, RDO por voz e conformidade NBC."
-          : "Para contratistas generales y especializados que requieren proyectos ilimitados, análisis de planos ilimitados por IA, RDO por voz y cumplimiento NBC."
+          ? "Para GCs e subempreiteiros que precisam de projetos ilimitados e um assistente de IA de alto volume (1.500 mensagens/mês)."
+          : "Para contratistas que necesitan proyectos ilimitados y un asistente de IA de alto volumen (1.500 mensajes/mes)."
       };
     }
     if (contractorType === "General" || projectVolume === "4-10") {
@@ -108,7 +108,7 @@ export default function LandingPage() {
         tier: lang === "PT" ? "Plano Starter" : lang === "ES" ? "Plan Starter" : lang === "FR" ? "Forfait Starter" : "Starter Plan",
         price: isAnnually ? "$69 CAD / mo" : "$79 CAD / mo",
         desc: lang === "EN"
-          ? "Ideal for smaller trades and contractors. Includes 10 active projects, 30 AI blueprint analyses/mo, Gantt scheduling, and WSIB compliance templates."
+          ? "Ideal for smaller trades and contractors. Includes 25 projects and an AI assistant (150 messages/mo) that learns your business, builds material takeoffs and researches codes and prices."
           : lang === "FR"
           ? "Idéal pour les petits entrepreneurs. Comprend 10 projets actifs, 30 analyses d'IA/mois, planification Gantt et modèles de conformité WSIB."
           : lang === "PT"
@@ -120,12 +120,12 @@ export default function LandingPage() {
       tier: lang === "PT" ? "Plano Gratuito" : lang === "ES" ? "Plan Gratuito" : lang === "FR" ? "Forfait Gratuit" : "Free Plan",
       price: "$0 CAD / mo",
       desc: lang === "EN"
-        ? "Perfect to test our features. Try up to 3 AI blueprint analyses, 2 active projects, static CCDC templates, and basic WSIB safety logs."
+        ? "Perfect to get organized. Up to 3 projects with manual material lists, receipts, clients, jobs and quotes. AI assistant is included in paid plans."
         : lang === "FR"
-        ? "Parfait pour tester nos fonctionnalités. Essayez jusqu'à 3 analyses d'IA, 2 projets actifs et des modèles de sécurité WSIB de base."
+        ? "Parfait pour s'organiser. Jusqu'à 3 projets avec saisie manuelle. L'assistant IA est inclus dans les forfaits payants."
         : lang === "PT"
-        ? "Perfeito para testar nossos recursos. Experimente até 3 análises de planta por IA, 2 projetos ativos, templates estáticos CCDC e logs WSIB."
-        : "Perfecto para probar nuestras funciones. Experimente hasta 3 análisis de planos por IA, 2 proyectos activos, plantillas estáticas CCDC y registros WSIB."
+        ? "Perfeito para se organizar. Até 3 projetos com materiais, recibos, clientes, jobs e orçamentos manuais. O assistente de IA está nos planos pagos."
+        : "Perfecto para organizarse. Hasta 3 proyectos con registro manual. El asistente de IA está en los planes de pago."
     };
   };
 
@@ -239,7 +239,7 @@ export default function LandingPage() {
               href="/dashboard"
               className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 px-8 py-4 rounded-xl text-lg font-black hover:shadow-xl hover:shadow-amber-500/25 transition-all duration-300 flex items-center justify-center gap-2.5 min-w-[240px]"
             >
-              Start Free Trial <Sparkles className="w-5 h-5 text-slate-950" />
+              Start Free <Sparkles className="w-5 h-5 text-slate-950" />
             </Link>
             <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mt-2.5">No Credit Card Required · 14-Day Trial</span>
           </div>
@@ -906,16 +906,11 @@ export default function LandingPage() {
                   </p>
                 </div>
                 <div className="border-t border-slate-850/80 pt-4 space-y-3 text-xs text-slate-300 font-bold">
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "2 projetos simultâneos" : lang === "FR" ? "2 projets simultanés" : lang === "ES" ? "2 proyectos simultáneos" : "2 simultaneous active projects"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Estimativas manuais ilimitadas (sem IA)" : lang === "FR" ? "Estimations manuelles illimitées (sans IA)" : lang === "ES" ? "Estimaciones manuales ilimitadas (sin IA)" : "Unlimited manual estimates (no AI)"}</div>
-                  <div className="flex gap-2 items-center text-amber-400">✓ {lang === "PT" ? "3 análises de plantas/mês por IA" : lang === "FR" ? "3 analyses de plans/mois par IA" : lang === "ES" ? "3 análisis de planos/mes por IA" : "3 AI blueprint analyses / month"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Lista de materiais incluída nos 3 créditos" : lang === "FR" ? "Liste de matériaux incluse dans les crédits" : lang === "ES" ? "Lista de materiales incluida en créditos" : "Materials list included in AI credits"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "RDO digital limitado (5/mês)" : lang === "FR" ? "Rapport quotidien limité (5/mois)" : lang === "ES" ? "Reportes de obra limitados (5/mes)" : "Digital Daily Reports limited (5 / month)"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Templates de segurança WSIB básicos" : lang === "FR" ? "Modèles de sécurité WSIB de base" : lang === "ES" ? "Plantillas WSIB básicas" : "Basic Safety & WSIB templates"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Visualização de cronograma (Gantt)" : lang === "FR" ? "Planification Gantt (lecture seule)" : lang === "ES" ? "Programación Gantt (solo lectura)" : "View-only Gantt scheduling"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Templates estáticos CCDC" : lang === "FR" ? "Modèles CCDC statiques" : lang === "ES" ? "Plantillas estáticas CCDC" : "Static CCDC contract templates"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Até 3 projetos" : lang === "FR" ? "Jusqu'à 3 projets" : lang === "ES" ? "Hasta 3 proyectos" : "Up to 3 projects"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Levantamento de materiais manual" : lang === "FR" ? "Listes de matériaux manuelles" : lang === "ES" ? "Listas de materiales manuales" : "Manual material takeoff lists"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Lançamento manual de recibos e despesas" : lang === "FR" ? "Saisie manuelle des reçus et dépenses" : lang === "ES" ? "Registro manual de recibos y gastos" : "Manual receipt & expense logging"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Clientes, jobs e orçamentos" : lang === "FR" ? "Clients, travaux et soumissions" : lang === "ES" ? "Clientes, trabajos y cotizaciones" : "Clients, jobs & quotes"}</div>
                   <div className="flex gap-2 items-center text-slate-500">✗ {lang === "PT" ? "Sem portal do cliente" : lang === "FR" ? "Pas de portail client" : lang === "ES" ? "Sin portal del cliente" : "No client portal included"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Suporte via comunidade e docs" : lang === "FR" ? "Support communauté + documents" : lang === "ES" ? "Soporte de comunidad + docs" : "Community & documentation support"}</div>
                 </div>
               </div>
 
@@ -981,17 +976,12 @@ export default function LandingPage() {
                 )}
 
                 <div className="border-t border-slate-850/80 pt-4 space-y-3 text-xs text-slate-300 font-bold">
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "10 projetos simultâneos" : lang === "FR" ? "10 projets simultanés" : lang === "ES" ? "10 proyectos simultáneos" : "10 simultaneous active projects"}</div>
-                  <div className="flex gap-2 items-center text-amber-400">✓ {lang === "PT" ? "30 análises de plantas/mês por IA" : lang === "FR" ? "30 analyses de plans/mois par IA" : lang === "ES" ? "30 análisis de planos/mes por IA" : "30 AI blueprint analyses / month"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Lista de materiais ilimitada nos créditos" : lang === "FR" ? "Matériaux illimités dans les crédits" : lang === "ES" ? "Materiales ilimitados en créditos" : "Unlimited Materials List within credits"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "RDO digital ilimitado" : lang === "FR" ? "Rapport quotidien illimité" : lang === "ES" ? "Reportes de obra ilimitados" : "Unlimited digital daily reports"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Segurança WSIB completa + notificações" : lang === "FR" ? "WSIB complet + notifications" : lang === "ES" ? "Seguridad WSIB completa + alertas" : "Full Safety/WSIB templates & notifications"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Scheduling básico Gantt simples" : lang === "FR" ? "Planification Gantt simple" : lang === "ES" ? "Programación Gantt simple" : "Basic Gantt scheduling"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "5 contratos CCDC digitais/mês" : lang === "FR" ? "5 contrats CCDC par mois" : lang === "ES" ? "5 contratos CCDC al mes" : "5 digital CCDC contracts / month"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Rastreamento de Prompt Payment" : lang === "FR" ? "Suivi du paiement rapide" : lang === "ES" ? "Seguimiento de pago rápido" : "Prompt Payment tracking"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "1 portal do cliente ativo" : lang === "FR" ? "1 portail client actif" : lang === "ES" ? "1 portal de cliente activo" : "1 active customer portal"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Suporte via chat + email" : lang === "FR" ? "Support chat + e-mail" : lang === "ES" ? "Soporte por chat + email" : "Chat + email support (Business hours)"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Exportação ilimitada (PDF/CSV)" : lang === "FR" ? "Exportations illimitées (PDF/CSV)" : lang === "ES" ? "Exportaciones ilimitadas (PDF/CSV)" : "Unlimited Export (PDF/CSV)"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Até 25 projetos" : lang === "FR" ? "Jusqu'à 25 projets" : lang === "ES" ? "Hasta 25 proyectos" : "Up to 25 projects"}</div>
+                  <div className="flex gap-2 items-center text-amber-400">✓ {lang === "PT" ? "Assistente de IA: 150 mensagens/mês" : lang === "FR" ? "Assistant IA : 150 messages/mois" : lang === "ES" ? "Asistente de IA: 150 mensajes/mes" : "AI assistant: 150 messages / month"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Aprende seu negócio e monta levantamentos de materiais" : lang === "FR" ? "Apprend votre entreprise et prépare les listes de matériaux" : lang === "ES" ? "Aprende su negocio y arma listas de materiales" : "Learns your business and builds material takeoffs"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Pesquisa códigos, produtos e preços na web" : lang === "FR" ? "Recherche codes, produits et prix sur le web" : lang === "ES" ? "Investiga códigos, productos y precios en la web" : "Researches codes, products & prices on the web"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Análise de plantas, contratos CCDC, segurança e cronograma por IA" : lang === "FR" ? "Plans, contrats CCDC, sécurité et calendrier par IA" : lang === "ES" ? "Planos, contratos CCDC, seguridad y cronograma con IA" : "AI blueprint, CCDC contract, safety & schedule tools"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Portal do cliente e cobrança online" : lang === "FR" ? "Portail client et paiement en ligne" : lang === "ES" ? "Portal de clientes y cobro en línea" : "Client portal & online payments"}</div>
                 </div>
               </div>
               <button
@@ -1038,20 +1028,11 @@ export default function LandingPage() {
                 )}
 
                 <div className="border-t border-slate-800 pt-4 space-y-3 text-xs text-slate-200 font-bold">
-                  <div className="flex gap-2 items-center text-amber-400">✓ {lang === "PT" ? "Projetos ativos ilimitados" : lang === "FR" ? "Projets illimités" : lang === "ES" ? "Proyectos ilimitados" : "Unlimited active projects"}</div>
-                  <div className="flex gap-2 items-center text-amber-400">✓ {lang === "PT" ? "Análise de plantas por IA ilimitada" : lang === "FR" ? "Analyses de plans d'IA illimitées" : lang === "ES" ? "Análisis de planos por IA ilimitados" : "Unlimited AI blueprint takeoffs"}</div>
-                  <div className="flex gap-2 items-center text-amber-400">✓ {lang === "PT" ? "Lista de materiais por IA ilimitada" : lang === "FR" ? "Liste de matériaux d'IA illimitée" : lang === "ES" ? "Lista de materiales de IA ilimitada" : "Unlimited AI Materials list"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "AI de voz para relatórios de campo (RDO)" : lang === "FR" ? "IA de voix pour rapports de chantier" : lang === "ES" ? "IA de voz para reportes de obra" : "Voice AI for field daily logs"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Safety/WSIB avançado: COR, incidentes, OSHA" : lang === "FR" ? "SST avancé: COR, incidents, OSHA" : lang === "ES" ? "SST avanzado: COR, incidentes, OSHA" : "Advanced Safety/WSIB: COR compliance & incidents"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Scheduling avançado: Gantt + CPM + dep." : lang === "FR" ? "Calendrier avancé: Gantt + CPM + dép." : lang === "ES" ? "Calendario avanzado: Gantt + CPM + dep." : "Advanced Scheduling: Gantt + CPM + dependencies"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Contratos CCDC digitais ilimitados" : lang === "FR" ? "Contrats CCDC numériques illimités" : lang === "ES" ? "Contratos CCDC digitales ilimitados" : "Unlimited digital CCDC contracts"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Prompt Payment: alertas por província" : lang === "FR" ? "Paiement rapide: alertes provinciales" : lang === "ES" ? "Pago rápido: alertas provinciales" : "Prompt Payment: automatic provincial alerts"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Portal do cliente ilimitado" : lang === "FR" ? "Portails clients illimités" : lang === "ES" ? "Portales de clientes ilimitados" : "Unlimited active customer portals"}</div>
-                  <div className="flex gap-2 items-center text-amber-400">✓ {lang === "PT" ? "NBC compliance checks (Código de Construção)" : lang === "FR" ? "Contrôles de conformité NBC" : lang === "ES" ? "Controles de conformidad NBC" : "National Building Code (NBC) compliance checks"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Relatórios financeiros e job costing" : lang === "FR" ? "Rapports financiers et job costing" : lang === "ES" ? "Reportes financieros y job costing" : "Financial reports: Job costing & margins"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Integrações: QuickBooks, Xero" : lang === "FR" ? "Intégrations QuickBooks & Xero" : lang === "ES" ? "Integraciones con QuickBooks & Xero" : "QuickBooks & Xero integrations"}</div>
-                  <div className="flex gap-2 items-center text-emerald-400">✓ {lang === "PT" ? "Assistente de elegibilidade CDAP/Grant" : lang === "FR" ? "Assistant de subvention CDAP" : lang === "ES" ? "Asistente de subsidios CDAP" : "CDAP / Grant assistance & eligibility guide"}</div>
-                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Suporte prioritário e chat ao vivo" : lang === "FR" ? "Support prioritaire et chat en direct" : lang === "ES" ? "Soporte prioritario y chat en vivo" : "Priority live chat support 24/7"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Projetos ilimitados" : lang === "FR" ? "Projets illimités" : lang === "ES" ? "Proyectos ilimitados" : "Unlimited projects"}</div>
+                  <div className="flex gap-2 items-center text-amber-400">✓ {lang === "PT" ? "Assistente de IA: 1.500 mensagens/mês" : lang === "FR" ? "Assistant IA : 1 500 messages/mois" : lang === "ES" ? "Asistente de IA: 1.500 mensajes/mes" : "AI assistant: 1,500 messages / month"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Tudo do Starter" : lang === "FR" ? "Tout Starter" : lang === "ES" ? "Todo lo de Starter" : "Everything in Starter"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Relatórios financeiros e custo por projeto" : lang === "FR" ? "Rapports financiers et coûts par projet" : lang === "ES" ? "Informes financieros y costos por proyecto" : "Financial reports & per-project costs"}</div>
+                  <div className="flex gap-2 items-center">✓ {lang === "PT" ? "Suporte prioritário" : lang === "FR" ? "Support prioritaire" : lang === "ES" ? "Soporte prioritario" : "Priority support"}</div>
                 </div>
               </div>
               <button
@@ -1390,7 +1371,7 @@ export default function LandingPage() {
                     onClick={() => setShowQuiz(false)}
                     className="flex-1 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 py-3.5 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5"
                   >
-                    Start Free Trial <Sparkles className="w-4 h-4 text-slate-950" />
+                    Start Free <Sparkles className="w-4 h-4 text-slate-950" />
                   </Link>
                 </div>
               </div>

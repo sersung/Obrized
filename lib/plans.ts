@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession, authOptions } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
+import { smtpConfigured } from "@/lib/mailer";
 
 export type PlanName = "Free" | "Starter" | "Pro";
 
@@ -37,8 +38,23 @@ export async function requireAi(): Promise<{ ent: Entitlements } | { error: Next
   const session = await getServerSession(authOptions);
   const email = session?.user?.email as string | undefined;
   if (!email) return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+  if (smtpConfigured()) {
+    const { data: p } = await supabase.from("profiles").select("email_verified").eq("email", email).single();
+    if (!p?.email_verified) return { error: NextResponse.json({ error: "Confirm your email to use AI features", code: "verify_email" }, { status: 403 }) };
+  }
   const ent = await getEntitlements(email);
   if (!ent.ai) return { error: NextResponse.json({ error: "AI features require a paid plan", code: "upgrade_required" }, { status: 402 }) };
   if (ent.aiUsed >= ent.aiMonthly) return { error: NextResponse.json({ error: "Monthly AI quota reached", code: "quota_reached" }, { status: 429 }) };
   return { ent };
+}
+
+/** Envolve um handler de IA: exige plano pago e só desconta a cota quando a resposta é bem-sucedida (status < 400). */
+export function withAi<R extends Request, A extends unknown[]>(handler: (req: R, ...rest: A) => Promise<Response>) {
+  return async (req: R, ...rest: A): Promise<Response> => {
+    const gate = await requireAi();
+    if ("error" in gate) return gate.error;
+    const res = await handler(req, ...rest);
+    if (res.status < 400) await recordAiUse(gate.ent.email);
+    return res;
+  };
 }

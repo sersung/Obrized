@@ -283,6 +283,16 @@ function getDb() {
       created_at TEXT DEFAULT (datetime('now'))
     );
 
+    CREATE TABLE IF NOT EXISTS auth_tokens (
+      id TEXT PRIMARY KEY,
+      email TEXT NOT NULL,
+      type TEXT NOT NULL,
+      token_hash TEXT NOT NULL,
+      expires_at TEXT NOT NULL,
+      used INTEGER DEFAULT 0,
+      created_at TEXT DEFAULT (datetime('now'))
+    );
+
     CREATE TABLE IF NOT EXISTS ai_usage (
       id TEXT PRIMARY KEY,
       user_email TEXT NOT NULL,
@@ -306,6 +316,7 @@ function getDb() {
   const migrations = [
     "ALTER TABLE clients ADD COLUMN portal_token TEXT DEFAULT ''",
     "ALTER TABLE jobs ADD COLUMN assigned_to TEXT DEFAULT ''",
+    "ALTER TABLE profiles ADD COLUMN email_verified INTEGER DEFAULT 0",
   ];
   for (const sql of migrations) {
     try { _db.exec(sql); } catch { /* column already exists — safe to ignore */ }
@@ -315,8 +326,8 @@ function getDb() {
   const profileCount = (_db.prepare("SELECT COUNT(*) as c FROM profiles").get() as any).c;
   if (profileCount === 0 && process.env.NODE_ENV !== "production") {
     _db.prepare(`
-      INSERT INTO profiles (id, email, name, company, password_hash, provider, plan_name, billing_cycle, subscription_status)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO profiles (id, email, name, company, password_hash, provider, plan_name, billing_cycle, subscription_status, email_verified)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
     `).run(
       "1",
       "john.carter@jcconstruction.ca",
@@ -343,7 +354,7 @@ function serializeRow(tableName: string, row: Record<string, any>): Record<strin
   const jsonCols = JSON_COLS[tableName] ?? new Set();
   const result: Record<string, any> = {};
   for (const [k, v] of Object.entries(row)) {
-    result[k] = jsonCols.has(k) ? JSON.stringify(v ?? null) : v;
+    result[k] = jsonCols.has(k) ? JSON.stringify(v ?? null) : typeof v === "boolean" ? (v ? 1 : 0) : v;
   }
   return result;
 }
@@ -356,7 +367,7 @@ function deserializeRow(tableName: string, row: Record<string, any>): Record<str
     if (jsonCols.has(k) && typeof v === "string") {
       try { result[k] = JSON.parse(v); } catch { result[k] = v; }
     } else if (k === "is_proper" || k === "wsib_uploaded" || k === "lien_waiver_uploaded" ||
-               k === "onboarded" || k === "include_collection_clause" || k === "include_lien_clause") {
+               k === "onboarded" || k === "used" || k === "email_verified" || k === "include_collection_clause" || k === "include_lien_clause") {
       result[k] = Boolean(v);
     } else {
       result[k] = v;

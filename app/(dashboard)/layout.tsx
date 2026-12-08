@@ -7,6 +7,7 @@ import Sidebar from "@/components/layout/Sidebar";
 import TopNav from "@/components/layout/TopNav";
 import MobileTopNav from "@/components/layout/MobileTopNav";
 import { Loader2 } from "lucide-react";
+import VerifyBanner from "@/components/VerifyBanner";
 
 export default function DashboardLayout({
   children,
@@ -58,6 +59,7 @@ export default function DashboardLayout({
 
           {/* Content — pt-14 on mobile compensates for fixed top bar */}
           <main className="flex-1 overflow-y-auto p-4 sm:p-6 pt-[72px] lg:pt-6 scrollbar-thin">
+            <VerifyBanner />
             {children}
           </main>
         </div>

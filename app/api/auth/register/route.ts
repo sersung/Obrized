@@ -1,16 +1,20 @@
 import { NextResponse } from "next/server";
 import { hash } from "bcryptjs";
 import { supabase } from "@/lib/supabase";
+import { createToken } from "@/lib/tokens";
+import { sendMail, actionEmail, appUrl } from "@/lib/mailer";
 
 export async function POST(req: Request) {
   try {
-    const { email, password, name, company } = await req.json();
+    const body = await req.json();
+    const { password, name, company } = body;
+    const email = String(body.email ?? "").trim().toLowerCase();
 
     if (!email || !password) {
       return NextResponse.json({ error: "Email e senha são obrigatórios" }, { status: 400 });
     }
-    if (password.length < 6) {
-      return NextResponse.json({ error: "Senha deve ter no mínimo 6 caracteres" }, { status: 400 });
+    if (password.length < 8) {
+      return NextResponse.json({ error: "Senha deve ter no mínimo 8 caracteres" }, { status: 400 });
     }
 
     const { data: existing } = await supabase
@@ -35,11 +39,16 @@ export async function POST(req: Request) {
         provider: "credentials",
         plan_name: "Free",
         subscription_status: "active",
+        email_verified: false,
       })
       .select()
       .single();
 
     if (error) throw new Error(error.message);
+
+    const token = await createToken(email, "verify", 60 * 24);
+    const link = `${appUrl()}/api/auth/verify?token=${token}`;
+    await sendMail(email, "Confirme seu e-mail / Confirm your email", actionEmail("Bem-vindo ao BuildrAI", "Confirme seu e-mail para liberar o assistente de IA e todos os recursos.", "Confirmar e-mail", link), link);
 
     return NextResponse.json({ success: true, id: user.id });
   } catch (e: any) {

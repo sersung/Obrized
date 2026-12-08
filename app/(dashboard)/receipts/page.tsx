@@ -26,6 +26,8 @@ export default function ReceiptsPage() {
       .then((d) => setItems(Array.isArray(d) ? d : []))
       .catch(() => toast.error("Failed to load receipts"))
       .finally(() => setLoading(false));
+  const [projNames, setProjNames] = useState<string[]>([]);
+  useEffect(() => { fetch("/api/projects").then((r) => r.json()).then((d) => setProjNames(Array.isArray(d) ? d.map((x: any) => x.name) : [])).catch(() => {}); }, []);
   useEffect(() => { load(); }, []);
 
   const totals = useMemo(() => {
@@ -54,6 +56,7 @@ export default function ReceiptsPage() {
 
   return (
     <div className="flex flex-col gap-6 p-4 sm:p-6 max-w-7xl mx-auto">
+      <datalist id="project-names">{projNames.map((n) => <option key={n} value={n} />)}</datalist>
       <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Receipts</h1>
@@ -68,7 +71,7 @@ export default function ReceiptsPage() {
         <form onSubmit={save} className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm grid sm:grid-cols-2 gap-3">
           <input required placeholder="Vendor" className={input} value={form.vendor} onChange={(e) => setForm({ ...form, vendor: e.target.value })} />
           <select className={input} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
-          <input placeholder="Project" className={input} value={form.project_name} onChange={(e) => setForm({ ...form, project_name: e.target.value })} />
+          <input list="project-names" placeholder="Project" className={input} value={form.project_name} onChange={(e) => setForm({ ...form, project_name: e.target.value })} />
           <input type="date" className={input} value={form.receipt_date} onChange={(e) => setForm({ ...form, receipt_date: e.target.value })} />
           <input required type="number" step="0.01" min="0" placeholder="Amount (CAD)" className={input} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
           <input type="number" step="0.01" min="0" placeholder="Tax" className={input} value={form.tax} onChange={(e) => setForm({ ...form, tax: e.target.value })} />

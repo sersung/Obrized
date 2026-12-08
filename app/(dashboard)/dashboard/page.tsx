@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { differenceInDays, parseISO } from "date-fns";
 import { useTranslations, Language } from "@/lib/translations";
+import ProjectCosts from "@/components/dashboard-project-costs";
 
 export default function DashboardPage() {
   const { data: session, status: authStatus } = useSession();
@@ -160,6 +161,8 @@ export default function DashboardPage() {
           </div>
         </div>
       )}
+
+      <ProjectCosts />
 
       {/* Overdue alert */}
       {processedInvoices.some((i) => i.status === "overdue") && (

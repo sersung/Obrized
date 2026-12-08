@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -13,6 +13,13 @@ export default function LoginPage() {
   const [showPw, setShowPw]     = useState(false);
   const [loading, setLoading]   = useState(false);
   const [error, setError]       = useState("");
+  const [notice, setNotice]     = useState("");
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("verified") === "1") setNotice("E-mail confirmado! Faça login.");
+    if (q.get("verified") === "0") setError("Link de confirmação inválido ou expirado. Entre e peça um novo.");
+    if (q.get("reset") === "1") setNotice("Senha redefinida! Faça login com a nova senha.");
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -59,6 +66,9 @@ export default function LoginPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="px-8 py-7 space-y-4">
+          {notice && (
+            <div className="bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm font-medium px-4 py-3 rounded-xl">{notice}</div>
+          )}
           {error && (
             <div className="bg-red-50 border border-red-100 text-red-700 text-sm font-medium px-4 py-3 rounded-xl">
               {error}
@@ -98,6 +108,10 @@ export default function LoginPage() {
             </div>
           </div>
 
+          <p className="text-right -mt-2">
+            <Link href="/forgot-password" className="text-xs text-brand-600 font-semibold hover:underline">Esqueci minha senha</Link>
+          </p>
+
           <button
             type="submit"
             disabled={loading}
@@ -115,8 +129,8 @@ export default function LoginPage() {
           </p>
         </form>
 
-        {/* Demo banner */}
-        <div className="px-8 pb-7">
+        {/* Demo banner (somente desenvolvimento) */}
+        {process.env.NODE_ENV !== "production" && <div className="px-8 pb-7">
           <div className="bg-brand-50 border border-brand-100 rounded-2xl px-4 py-3.5 flex items-center justify-between">
             <div>
               <p className="text-xs font-bold text-brand-850">Modo Demo</p>
@@ -133,7 +147,7 @@ export default function LoginPage() {
               Demo
             </button>
           </div>
-        </div>
+        </div>}
       </div>
     </div>
   );

@@ -17,7 +17,7 @@ export const authOptions: NextAuthOptions = {
         const { data: user } = await supabase
           .from("profiles")
           .select("*")
-          .eq("email", credentials.email)
+          .eq("email", credentials.email.trim().toLowerCase())
           .single();
 
         if (!user?.password_hash) return null;

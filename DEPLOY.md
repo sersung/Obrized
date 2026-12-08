@@ -45,3 +45,9 @@ Importe o repositório na Vercel (framework Next.js) e faça o deploy. Alternati
 Free mantém: levantamento de materiais manual (`/materials`), recibos, projetos, clientes, jobs, orçamentos.
 O plano é lido do banco (`profiles`) no servidor. Em produção o checkout "mock" é desativado: sem `STRIPE_SECRET_KEY` ninguém consegue assinar.
 Rode também `supabase/migrations/20260209_assistant_materials.sql`.
+
+## E-mail (recuperação de senha e confirmação)
+- Rode também `supabase/migrations/20260210_auth_tokens.sql` (usuários já existentes ficam como verificados).
+- Configure `EMAIL_HOST/PORT/USER/PASS/FROM` e `NEXT_PUBLIC_APP_URL` (os links usam essa URL).
+- Com SMTP configurado, o assistente de IA exige e-mail confirmado. Sem SMTP o app não bloqueia (útil em dev, onde o link aparece no console).
+- Tokens: 256 bits, guardados com hash SHA-256, uso único (reset 1h, confirmação 24h).

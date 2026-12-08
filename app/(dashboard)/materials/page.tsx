@@ -20,6 +20,8 @@ export default function MaterialsPage() {
 
   const load = () => fetch("/api/materials").then((r) => r.json()).then((d) => setLists(Array.isArray(d) ? d : []))
     .catch(() => toast.error("Failed to load")).finally(() => setLoading(false));
+  const [projNames, setProjNames] = useState<string[]>([]);
+  useEffect(() => { fetch("/api/projects").then((r) => r.json()).then((d) => setProjNames(Array.isArray(d) ? d.map((x: any) => x.name) : [])).catch(() => {}); }, []);
   useEffect(() => { load(); }, []);
 
   const total = items.reduce((t, i) => t + (i.quantity || 0) * (i.unit_price || 0), 0);
@@ -42,6 +44,7 @@ export default function MaterialsPage() {
 
   return (
     <div className="flex flex-col gap-6 p-4 sm:p-6 max-w-5xl mx-auto">
+      <datalist id="project-names">{projNames.map((n) => <option key={n} value={n} />)}</datalist>
       <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Materials</h1>
@@ -54,7 +57,7 @@ export default function MaterialsPage() {
         <form onSubmit={save} className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm space-y-3">
           <div className="grid sm:grid-cols-2 gap-3">
             <input required placeholder="List title (e.g. Deck framing)" className={input} value={title} onChange={(e) => setTitle(e.target.value)} />
-            <input placeholder="Project" className={input} value={project} onChange={(e) => setProject(e.target.value)} />
+            <input list="project-names" placeholder="Project" className={input} value={project} onChange={(e) => setProject(e.target.value)} />
           </div>
           <div className="space-y-2">
             {items.map((it, i) => (
