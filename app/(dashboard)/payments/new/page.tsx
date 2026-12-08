@@ -27,16 +27,14 @@ type ValidationResult = {
   issues: { field: string; issue: string; legislation: string }[];
 };
 
-const PROJECTS = [
-  "Maple Ridge Condominium",
-  "Yaletown Office Tower",
-  "King St Renovation",
-  "Westmount Residence",
-];
 
 export default function NewPaymentPage() {
   const [lang, setLang] = useState<Language>("EN");
-  const [project, setProject] = useState(PROJECTS[0]);
+  const [project, setProject] = useState("");
+  const [myProjects, setMyProjects] = useState<string[]>([]);
+  useEffect(() => {
+    fetch("/api/projects").then((r) => r.json()).then((d) => { const n = Array.isArray(d) ? d.map((x: { name: string }) => x.name) : []; setMyProjects(n); setProject((cur) => cur || n[0] || ""); }).catch(() => {});
+  }, []);
   const [province, setProvince] = useState("ON");
   const [periodStart, setPeriodStart] = useState("");
   const [periodEnd, setPeriodEnd] = useState("");
@@ -185,15 +183,14 @@ export default function NewPaymentPage() {
           </div>
           <div>
             <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">{t("project_label")}</label>
-            <select
+            <input
+              list="my-projects"
               value={project}
               onChange={(e) => setProject(e.target.value)}
-              className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all bg-white"
-            >
-              {PROJECTS.map((p) => (
-                <option key={p} value={p}>{p}</option>
-              ))}
-            </select>
+              placeholder="Project name"
+              className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
+            />
+            <datalist id="my-projects">{myProjects.map((n) => <option key={n} value={n} />)}</datalist>
           </div>
           <div>
             <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">{t("province_label")}</label>

@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Shield } from "lucide-react";
 
+const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "the contact email shown on our website";
+
 export const metadata: Metadata = {
   title: "Privacy Policy — Obrized | AI Construction Co-Pilot",
   description:
-    "Learn how Obrized collects, uses, and protects your construction data. PIPEDA-compliant privacy practices for Canadian builders.",
+    "Learn how Obrized collects, uses, and protects your construction data. How we handle personal information for Canadian builders.",
   openGraph: {
     title: "Privacy Policy — Obrized",
     description:
-      "Learn how Obrized collects, uses, and protects your construction data. PIPEDA-compliant privacy practices for Canadian builders.",
+      "Learn how Obrized collects, uses, and protects your construction data. How we handle personal information for Canadian builders.",
     url: "https://obrized.com/privacy",
     siteName: "Obrized",
     locale: "en_CA",
@@ -61,11 +63,11 @@ export default function PrivacyPolicyPage() {
       content: [
         {
           subtitle: null,
-          text: "Obrized is committed to complying with Canada's Personal Information Protection and Electronic Documents Act (PIPEDA). We adhere to the ten fair information principles outlined in PIPEDA:",
+          text: "Obrized aims to handle personal information in line with Canada's Personal Information Protection and Electronic Documents Act (PIPEDA) and its ten fair information principles:",
         },
         {
           subtitle: "Accountability",
-          text: "Obrized has designated a Privacy Officer responsible for compliance with this policy. You may contact our Privacy Officer at privacy@obrized.com.",
+          text: "Obrized is responsible for compliance with this policy. You may contact us at " + CONTACT + ".",
         },
         {
           subtitle: "Identifying Purposes",
@@ -103,7 +105,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           subtitle: "Backup Data",
-          text: "Backup copies of data may persist in our secure backup systems for up to 30 days after deletion from primary systems.",
+          text: "Backup copies maintained by our infrastructure providers may persist for a limited period after deletion from primary systems.",
         },
       ],
     },
@@ -113,7 +115,7 @@ export default function PrivacyPolicyPage() {
       content: [
         {
           subtitle: null,
-          text: "Under PIPEDA and applicable Canadian privacy legislation, you have the right to: access your personal information held by Obrized; request correction of inaccurate personal information; withdraw consent for data collection (subject to legal obligations); request deletion of your personal information; export your construction data in standard formats (CSV, PDF); lodge a complaint with the Office of the Privacy Commissioner of Canada. To exercise any of these rights, please contact us at privacy@obrized.com. We will respond to all legitimate requests within 30 days.",
+          text: "Under PIPEDA and applicable Canadian privacy legislation, you have the right to: access your personal information held by Obrized; request correction of inaccurate personal information; withdraw consent for data collection (subject to legal obligations); request deletion of your personal information; export your construction data in standard formats (CSV, PDF); lodge a complaint with the Office of the Privacy Commissioner of Canada. To exercise any of these rights, please contact us at " + CONTACT + ". We will respond to all legitimate requests within 30 days.",
         },
       ],
     },
@@ -145,11 +147,11 @@ export default function PrivacyPolicyPage() {
         },
         {
           subtitle: "Supabase (Database & Authentication)",
-          text: "Our application data is stored on Supabase infrastructure. Supabase provides database hosting, user authentication services, and real-time data synchronization. Data is encrypted at rest and in transit.",
+          text: "Our application data is stored on Supabase infrastructure. Supabase provides database hosting, user authentication services, and real-time data synchronization. Our hosting providers encrypt data in transit and at rest.",
         },
         {
           subtitle: "Google Gemini AI (AI Processing)",
-          text: "We use Google's Gemini AI models to power our blueprint analysis, contract risk auditing, and intelligent scheduling features. When you upload a blueprint or document for AI analysis, the content is sent to Google's Gemini API for processing. Google does not use your data to train their models when accessed through API. All AI processing is subject to Google's Cloud Data Processing Addendum and data is encrypted in transit.",
+          text: "We use Google's Gemini AI models to power our blueprint analysis, contract risk auditing, and intelligent scheduling features. When you upload a blueprint or document for AI analysis, the content is sent to Google's Gemini API for processing. Please review Google's terms for the Gemini API to understand how submitted content is handled. Do not submit information you are not comfortable sharing with that service.",
         },
       ],
     },
@@ -159,7 +161,7 @@ export default function PrivacyPolicyPage() {
       content: [
         {
           subtitle: null,
-          text: "Obrized primarily stores data within Canadian and North American data centres. Where data processing requires transfer outside Canada (such as AI processing via Google Cloud), we ensure appropriate safeguards are in place, including contractual data protection clauses and compliance with PIPEDA cross-border transfer requirements. We offer Canadian data residency options for enterprise customers requiring data to remain exclusively within Canadian borders.",
+          text: "Your data is stored with our infrastructure providers (Supabase and, for AI processing, Google), whose servers may be located outside Canada. By using the service you acknowledge this transfer.",
         },
       ],
     },
@@ -179,7 +181,7 @@ export default function PrivacyPolicyPage() {
       content: [
         {
           subtitle: null,
-          text: "If you have any questions about this Privacy Policy or our data practices, please contact us at: privacy@obrized.com. For formal privacy complaints, you may also contact the Office of the Privacy Commissioner of Canada at www.priv.gc.ca.",
+          text: "If you have any questions about this Privacy Policy or our data practices, please contact us at: " + CONTACT + ". For formal privacy complaints, you may also contact the Office of the Privacy Commissioner of Canada at www.priv.gc.ca.",
         },
       ],
     },

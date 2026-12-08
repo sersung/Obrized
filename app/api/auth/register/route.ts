@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
+import { rateLimit, clientIp, tooMany } from "@/lib/ratelimit";
 import { hash } from "bcryptjs";
 import { supabase } from "@/lib/supabase";
 import { createToken } from "@/lib/tokens";
 import { sendMail, actionEmail, appUrl } from "@/lib/mailer";
 
 export async function POST(req: Request) {
+  const rl = await rateLimit(`register:${clientIp(req.headers)}`, 5, 3600);
+  if (!rl.ok) return tooMany(rl.retryAfter);
   try {
     const body = await req.json();
     const { password, name, company } = body;

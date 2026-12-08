@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
+import { rateLimit, clientIp, tooMany } from "@/lib/ratelimit";
 import { supabase } from "@/lib/supabase";
 import { createToken, recentlyIssued } from "@/lib/tokens";
 import { sendMail, actionEmail, appUrl } from "@/lib/mailer";
 
 // Sempre responde 200 (não revela se o e-mail existe).
 export async function POST(req: Request) {
+  const rl = await rateLimit(`forgot:${clientIp(req.headers)}`, 5, 3600);
+  if (!rl.ok) return tooMany(rl.retryAfter);
   const { email } = await req.json().catch(() => ({}));
   const e = String(email ?? "").trim().toLowerCase();
   if (e && e.length < 255) {

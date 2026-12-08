@@ -414,51 +414,6 @@ export default function SettingsPage() {
                 </div>
               </div>
 
-              {/* Grants eligibility check */}
-              <div className="bg-slate-900 text-white rounded-2xl p-6 shadow-md border border-slate-800 space-y-4">
-                <h3 className="font-bold text-white text-sm flex items-center gap-2 border-b border-slate-850 pb-3">
-                  <Briefcase className="w-4 h-4 text-brand-400" />
-                  <span>
-                    {lang === "EN" ? "Canadian Tech Grants Eligibility" : 
-                     lang === "FR" ? "Éligibilité aux Subventions Canadiennes" : 
-                     lang === "PT" ? "Elegibilidade para Subsídios de Tecnologia Canadenses" : 
-                     "Elegibilidad para Subvenciones de Tecnología Canadienses"}
-                  </span>
-                </h3>
-                <div className="space-y-3">
-                  {[
-                    { 
-                      title: "CDAP (Canada Digital Adoption Program)", 
-                      desc: lang === "EN" ? "Up to $15,000 in grants + 0% interest BDC loan." : 
-                            lang === "FR" ? "Jusqu'à 15 000 $ en subventions + prêt BDC à taux d'intérêt de 0 %." : 
-                            lang === "PT" ? "Até $15.000 em subsídios + empréstimo BDC com juros de 0%." : 
-                            "Hasta $15,000 en subvenciones + préstamo BDC con interés del 0%."
-                    },
-                    { 
-                      title: "RAII (Regional AI Integration)", 
-                      desc: lang === "EN" ? "Up to 50% matching funds for AI infrastructure adoption." : 
-                            lang === "FR" ? "Jusqu'à 50 % de fonds de contrepartie pour l'adoption d'infrastructures d'IA." : 
-                            lang === "PT" ? "Até 50% de fundos de contrapartida para adoção de infraestrutura de IA." : 
-                            "Hasta 50% de fondos de contrapartida para la adopción de infraestructura de IA."
-                    },
-                    { 
-                      title: "SR&ED Tax Credit", 
-                      desc: lang === "EN" ? "Scientific Research & Experimental Development credits." : 
-                            lang === "FR" ? "Crédits d'impôt pour la recherche scientifique et le développement expérimental." : 
-                            lang === "PT" ? "Créditos para Pesquisa Científica e Desenvolvimento Experimental." : 
-                            "Créditos fiscales por Investigación Científica y Desarrollo Experimental."
-                    }
-                  ].map((grant, idx) => (
-                    <div key={idx} className="flex gap-3 items-start text-xs font-semibold text-slate-350">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                      <div>
-                        <p className="font-extrabold text-slate-100">{grant.title}</p>
-                        <p className="text-slate-400 mt-0.5 font-medium leading-relaxed">{grant.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
           )}
 

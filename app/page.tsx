@@ -35,9 +35,6 @@ export default function LandingPage() {
   const [activePersona, setActivePersona] = useState<"gc" | "trade" | "owner">("gc");
   const [activeMockup, setActiveMockup] = useState<"takeoff" | "contract" | "schedule" | "safety">("takeoff");
   
-  // ROI Calculator states
-  const [estimatesVolume, setEstimatesVolume] = useState<number>(10);
-  const [safetyHours, setSafetyHours] = useState<number>(8);
   
   // Interactive Fit Quiz state
   const [showQuiz, setShowQuiz] = useState<boolean>(false);
@@ -52,8 +49,6 @@ export default function LandingPage() {
   const [billingInterval, setBillingInterval] = useState<"monthly" | "annually">("monthly");
 
   // Lead Magnet state
-  const [leadEmail, setLeadEmail] = useState<string>("");
-  const [leadSubmitted, setLeadSubmitted] = useState<boolean>(false);
 
   // FAQ accordion state
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -74,18 +69,8 @@ export default function LandingPage() {
 
   const { t } = useTranslations(lang);
 
-  // Dynamic calculations for ROI Calculator
-  const monthlyHoursSaved = (estimatesVolume * 6) + (safetyHours * 4);
-  const annualSavings = monthlyHoursSaved * 65 * 12;
 
   // Formatter for CAD Currency
-  const formatCurrency = (val: number) => {
-    return new Intl.NumberFormat(lang === "EN" ? "en-CA" : "fr-CA", {
-      style: "currency",
-      currency: "CAD",
-      maximumFractionDigits: 0
-    }).format(val);
-  };
 
   // Quiz submission evaluation
   const getQuizRecommendation = () => {
@@ -153,10 +138,6 @@ export default function LandingPage() {
             </a>
             <a href="#personas" className="hover:text-white transition-colors">
               {lang === "EN" ? "Solutions" : lang === "FR" ? "Solutions" : lang === "PT" ? "Soluções" : "Soluciones"}
-            </a>
-            <a href="#roi" className="hover:text-white transition-colors flex items-center gap-1">
-              <Sparkles className="w-4 h-4 text-amber-500" />
-              ROI Calculator
             </a>
             <a href="#pricing" className="hover:text-white transition-colors">
               {lang === "EN" ? "Pricing" : lang === "FR" ? "Tarifs" : lang === "PT" ? "Preços" : "Precios"}
@@ -229,7 +210,7 @@ export default function LandingPage() {
           </span>
         </h1>
         <p className="text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxed font-medium">
-          The only AI-powered construction co-pilot engineered specifically for Canadian local laws — automating estimates, CCDC contracts, WSIB safety audits, and Prompt Payment compliance.
+          AI-assisted tools for Canadian contractors — material takeoffs, estimates, quotes, contract review, safety reports and invoicing in one place.
         </p>
 
         {/* Hero CTAs */}
@@ -241,16 +222,15 @@ export default function LandingPage() {
             >
               Start Free <Sparkles className="w-5 h-5 text-slate-950" />
             </Link>
-            <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mt-2.5">No Credit Card Required · 14-Day Trial</span>
+            <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mt-2.5">No credit card required · Free plan</span>
           </div>
           <div className="flex flex-col items-center">
             <a
               href="#features"
               className="border border-slate-800 text-slate-300 px-8 py-4 rounded-xl text-lg font-bold hover:text-white hover:bg-slate-900 transition-all duration-200 flex items-center justify-center gap-2 min-w-[240px]"
             >
-              <Play className="w-4 h-4 text-amber-500 fill-current" /> Watch Product Tour
+              <Play className="w-4 h-4 text-amber-500 fill-current" /> See Features
             </a>
-            <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mt-2.5">Quick 90s Demo Video</span>
           </div>
         </div>
 
@@ -264,30 +244,8 @@ export default function LandingPage() {
             <DollarSign className="w-4 h-4 text-amber-400" />
             <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wide">{t("trust_badge_stripe")}</span>
           </div>
-          <div className="flex items-center gap-2 bg-slate-900/60 border border-slate-800 rounded-full px-4 py-2">
-            <Zap className="w-4 h-4 text-blue-400" />
-            <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wide">{t("trust_badge_gcp")}</span>
-          </div>
         </div>
 
-        {/* Scrolling Trust Ticker */}
-        <div className="border-t border-b border-slate-900/60 py-6 max-w-5xl mx-auto">
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-4">Conforming to Canadian Codes & Regulation Authorities</p>
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-40">
-            <div className="flex items-center gap-2 font-bold text-sm tracking-wide text-slate-300 font-display">
-              <Award className="w-5 h-5 text-amber-500" /> WSIB COMPLIANT
-            </div>
-            <div className="flex items-center gap-2 font-bold text-sm tracking-wide text-slate-300 font-display">
-              <Award className="w-5 h-5 text-amber-500" /> WORKSAFEBC COR
-            </div>
-            <div className="flex items-center gap-2 font-bold text-sm tracking-wide text-slate-300 font-display">
-              <Award className="w-5 h-5 text-amber-500" /> CDAP REGISTERED
-            </div>
-            <div className="flex items-center gap-2 font-bold text-sm tracking-wide text-slate-300 font-display">
-              <Award className="w-5 h-5 text-amber-500" /> NBC 2025 COMPLIANT
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* Target Personas Section */}
@@ -552,7 +510,7 @@ export default function LandingPage() {
                     </div>
                   </div>
                   <div className="text-[11px] text-slate-450 leading-relaxed border-t border-slate-850/80 pt-3 flex justify-between items-center">
-                    <span>AI takeoff saves an average of **12-16 hours** per estimation spreadsheet.</span>
+                    <span>Sample output shown for illustration. Always review AI quantities before bidding.</span>
                     <Link href="/dashboard" className="text-amber-400 font-bold hover:underline flex items-center gap-1">Test Demo <ChevronRight className="w-3 h-3" /></Link>
                   </div>
                 </div>
@@ -748,7 +706,7 @@ export default function LandingPage() {
                 </li>
                 <li className="flex gap-3 items-start">
                   <div className="w-5 h-5 rounded-full bg-rose-500/15 text-rose-400 flex items-center justify-center flex-shrink-0 mt-0.5">✕</div>
-                  <span>10 to 15 hours per week filling out safety reports and logs by hand on paper.</span>
+                  <span>Hours every week lost filling out safety reports and logs by hand on paper.</span>
                 </li>
                 <li className="flex gap-3 items-start">
                   <div className="w-5 h-5 rounded-full bg-rose-500/15 text-rose-400 flex items-center justify-center flex-shrink-0 mt-0.5">✕</div>
@@ -784,72 +742,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Interactive ROI Calculator widget */}
-      <section id="roi" className="py-24 bg-slate-900/40 border-t border-slate-900 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-display tracking-tight">Interactive ROI Calculator</h2>
-            <p className="text-slate-400 text-sm font-semibold max-w-xl mx-auto mt-2">Estimate how many hours and how much money your construction business will save with Obrized.</p>
-          </div>
-
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-12 max-w-4xl mx-auto shadow-2xl grid md:grid-cols-12 gap-8 items-center">
-            {/* Sliders Area */}
-            <div className="md:col-span-7 space-y-6">
-              {/* Slider 1 */}
-              <div className="space-y-3">
-                <div className="flex justify-between text-xs font-bold text-slate-400 uppercase tracking-wider">
-                  <span>Estimates Volume</span>
-                  <span className="text-amber-500 font-extrabold">{estimatesVolume} Estimates / Month</span>
-                </div>
-                <input
-                  type="range"
-                  min={1}
-                  max={50}
-                  value={estimatesVolume}
-                  onChange={(e) => setEstimatesVolume(parseInt(e.target.value))}
-                  className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
-                />
-              </div>
-
-              {/* Slider 2 */}
-              <div className="space-y-3">
-                <div className="flex justify-between text-xs font-bold text-slate-400 uppercase tracking-wider">
-                  <span>Weekly Safety Paperwork Hours</span>
-                  <span className="text-amber-500 font-extrabold">{safetyHours} Hours / Week</span>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={40}
-                  value={safetyHours}
-                  onChange={(e) => setSafetyHours(parseInt(e.target.value))}
-                  className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
-                />
-              </div>
-            </div>
-
-            {/* Calculations Result */}
-            <div className="md:col-span-5 bg-slate-950 rounded-2xl p-6 border border-slate-800 text-center space-y-6 shadow-inner">
-              <div>
-                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Calculated savings</p>
-                <p className="text-4xl font-black text-emerald-400 mt-2 font-display">{formatCurrency(annualSavings)}</p>
-                <p className="text-xs text-slate-400 mt-1 font-semibold">Estimated Annual Business Savings</p>
-              </div>
-              <div className="border-t border-slate-900 pt-4 flex justify-around text-center">
-                <div>
-                  <p className="text-xl font-bold text-white">{monthlyHoursSaved}h</p>
-                  <p className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Hours saved / Mo</p>
-                </div>
-                <div>
-                  <p className="text-xl font-bold text-white">80%</p>
-                  <p className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Time reduction</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Pricing Section with custom Quiz trigger */}
       <section id="pricing" className="py-24 bg-slate-950 border-t border-slate-900 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -860,14 +752,6 @@ export default function LandingPage() {
             <p className="text-slate-400 text-sm font-semibold max-w-xl mx-auto mt-2">
               {lang === "EN" ? "Choose the plan that matches your project scale, or take our custom fit quiz." : lang === "FR" ? "Choisissez le forfait adapté à vos projets, ou faites notre test." : lang === "PT" ? "Escolha o plano que melhor se adapta à escala dos seus projetos ou faça o nosso quiz de adequação." : "Elija el plan que mejor se adapte a sus proyectos o realice nuestro cuestionario."}
             </p>
-          </div>
-
-          {/* CDAP Grant Voucher Badge */}
-          <div className="inline-flex items-center gap-2.5 bg-emerald-500/10 text-emerald-400 text-xs font-bold px-4 py-2 rounded-full mb-10 border border-emerald-500/20 shadow-lg">
-            <Award className="w-4 h-4 text-emerald-400" />
-            <span>
-              {lang === "EN" ? "Eligible for CDAP funding — get up to $15,000 to cover your subscription" : lang === "FR" ? "Admissible au PCAN — obtenez jusqu'à 15 000 $ pour votre abonnement" : lang === "PT" ? "Qualificado para subsídio CDAP — receba até $15.000 CAD para cobrir sua assinatura" : "Elegible para financiamiento CDAP — obtenga hasta $15,000 para su suscripción"}
-            </span>
           </div>
 
           {/* Billing Interval Toggle Switch */}
@@ -886,7 +770,7 @@ export default function LandingPage() {
                 {lang === "EN" ? "Billed Annually" : lang === "FR" ? "Annuel" : lang === "PT" ? "Anual" : "Anual"}
               </span>
               <span className="bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider">
-                {lang === "EN" ? "Save ~15%" : lang === "FR" ? "Économisez ~15%" : lang === "PT" ? "Economize ~15%" : "Ahorre ~15%"}
+                {lang === "EN" ? "Save up to 16%" : lang === "FR" ? "Économisez jusqu'à 16%" : lang === "PT" ? "Economize até 16%" : "Ahorre hasta 16%"}
               </span>
             </div>
           </div>
@@ -948,10 +832,6 @@ export default function LandingPage() {
 
             {/* Starter Plan */}
             <div className="bg-slate-900 border border-slate-850 rounded-3xl p-8 space-y-6 flex flex-col justify-between shadow-xl relative overflow-hidden">
-              {/* Pro Trial Notification Highlight */}
-              <div className="absolute top-0 right-0 bg-amber-500/10 text-amber-400 text-[8px] font-black uppercase tracking-wider px-3 py-1 rounded-bl-2xl border-l border-b border-amber-500/20">
-                {lang === "EN" ? "14-Day Pro Trial Included" : lang === "FR" ? "Essai Pro 14 jours inclus" : lang === "PT" ? "14 Dias de Teste Pro Incluídos" : "Prueba Pro de 14 días incluida"}
-              </div>
 
               <div className="space-y-4">
                 <div>
@@ -1072,109 +952,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Grants section */}
-      <section className="py-20 bg-slate-950 border-t border-slate-900 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-900 rounded-3xl border border-slate-800/85 p-8 md:p-12 text-center max-w-4xl mx-auto shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-tr from-emerald-500/10 to-transparent rounded-bl-full pointer-events-none" />
-            
-            <div className="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-500/20">
-              <DollarSign className="w-7 h-7 text-emerald-400" />
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3 font-display">
-              {t("grants_title")}
-            </h2>
-            <p className="text-slate-450 text-sm max-w-2xl mx-auto mb-8 leading-relaxed font-semibold">
-              {t("grants_desc")}
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              {["CDAP", "RAII Grant", "SR&ED Tax Credit", "AI Compute Access"].map((grant) => (
-                <span
-                  key={grant}
-                  className="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-4 py-2 rounded-full border border-emerald-500/20 flex items-center"
-                >
-                  <CheckCircle2 className="w-4 h-4 inline mr-2 text-emerald-500" />
-                  {grant}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Onboarding Section */}
-      <section className="py-20 bg-slate-950 border-t border-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-amber-500/10 text-amber-400 text-xs font-bold px-4 py-2 rounded-full mb-6 border border-amber-500/20">
-              <Headphones className="w-3.5 h-3.5" />
-              Support & Onboarding
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4 font-display">{t("onboarding_title")}</h2>
-            <p className="text-slate-400 text-sm max-w-2xl mx-auto font-semibold">{t("onboarding_desc")}</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {[
-              { step: "01", icon: Phone, titleKey: "onboarding_step1_title" as const, descKey: "onboarding_step1_desc" as const, color: "amber" },
-              { step: "02", icon: HardHat, titleKey: "onboarding_step2_title" as const, descKey: "onboarding_step2_desc" as const, color: "orange" },
-              { step: "03", icon: Users, titleKey: "onboarding_step3_title" as const, descKey: "onboarding_step3_desc" as const, color: "emerald" },
-            ].map((item) => (
-              <div key={item.step} className="bg-slate-900/60 border border-slate-800 rounded-2xl p-8 text-center relative group hover:border-amber-500/30 transition-all duration-300">
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 text-xs font-black px-3 py-1 rounded-full">
-                  Step {item.step}
-                </div>
-                <div className={`w-14 h-14 bg-${item.color}-500/10 rounded-2xl flex items-center justify-center mx-auto mb-5 border border-${item.color}-500/20 group-hover:scale-110 transition-transform`}>
-                  <item.icon className={`w-7 h-7 text-${item.color}-400`} />
-                </div>
-                <h3 className="text-white font-bold text-lg mb-2 font-display">{t(item.titleKey)}</h3>
-                <p className="text-slate-400 text-sm font-medium leading-relaxed">{t(item.descKey)}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Lead Magnet Section */}
-      <section className="py-20 bg-slate-950 border-t border-slate-900">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-slate-900 to-slate-900/80 border border-amber-500/20 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden shadow-2xl shadow-amber-500/5">
-            <div className="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-amber-500/10 to-transparent rounded-br-full pointer-events-none" />
-            <div className="w-14 h-14 bg-amber-500/10 rounded-2xl flex items-center justify-center mx-auto mb-5 border border-amber-500/20">
-              <FileText className="w-7 h-7 text-amber-400" />
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3 font-display">{t("lead_magnet_title")}</h2>
-            <p className="text-slate-400 text-sm max-w-xl mx-auto mb-8 font-semibold">{t("lead_magnet_desc")}</p>
-            {leadSubmitted ? (
-              <div className="flex items-center justify-center gap-2 text-emerald-400 font-bold text-sm animate-fade-in">
-                <CheckCircle2 className="w-5 h-5" />
-                {t("lead_magnet_success")}
-              </div>
-            ) : (
-              <form onSubmit={(e) => { e.preventDefault(); if (leadEmail) setLeadSubmitted(true); }} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                <div className="flex-1 relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-                  <input
-                    type="email"
-                    required
-                    value={leadEmail}
-                    onChange={(e) => setLeadEmail(e.target.value)}
-                    placeholder={t("lead_magnet_placeholder")}
-                    className="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all"
-                    aria-label="Email address for checklist download"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 px-6 py-3 rounded-xl text-sm font-extrabold hover:shadow-lg hover:shadow-amber-500/15 transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap"
-                >
-                  {t("lead_magnet_cta")} <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
       {/* FAQ Section */}
       <section id="faq" className="py-20 bg-slate-950 border-t border-slate-900">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1223,10 +1000,9 @@ export default function LandingPage() {
               <span className="text-lg font-extrabold text-white font-display">Obrized</span>
             </div>
             <p className="text-[11px] leading-relaxed max-w-xs text-slate-500 font-semibold">
-              Obrized is Canada's premier AI co-pilot designed to resolve construction bottlenecks in compliance, estimating, contracts, scheduling, and Prompt Payments.
+              AI-assisted construction management for Canadian contractors: material takeoffs, estimates, quotes, contracts, safety reports, scheduling and invoicing.
             </p>
-            <p className="text-[10px] text-slate-650 font-bold uppercase tracking-widest">{t("grants_footer")}</p>
-          </div>
+                      </div>
 
           {/* Column 1 */}
           <div className="space-y-3">
@@ -1243,10 +1019,7 @@ export default function LandingPage() {
           <div className="space-y-3">
             <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Resources</p>
             <ul className="space-y-2">
-              <li><Link href="#roi" className="hover:text-white transition-colors">ROI Calculator</Link></li>
               <li><Link href="#pricing" className="hover:text-white transition-colors">Builder Fit Quiz</Link></li>
-              <li><Link href="/dashboard" className="hover:text-white transition-colors">CDAP Funding Guide</Link></li>
-              <li><Link href="/dashboard" className="hover:text-white transition-colors">COR Checklist templates</Link></li>
             </ul>
           </div>
 
@@ -1257,7 +1030,6 @@ export default function LandingPage() {
               <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
               <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
               <li><Link href="/security" className="hover:text-white transition-colors">Security & Compliance</Link></li>
-              <li><Link href="/case-studies/maple-ridge" className="hover:text-white transition-colors">Case Studies</Link></li>
             </ul>
           </div>
         </div>
@@ -1265,7 +1037,6 @@ export default function LandingPage() {
         {/* Footer bottom */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-900/60 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-slate-650 font-bold uppercase tracking-wider">
           <p>© 2026 Obrized.com. All rights reserved.</p>
-          <p>Designed with absolute visual excellence in Canada</p>
         </div>
       </footer>
 

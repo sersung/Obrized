@@ -2,41 +2,41 @@ import Link from 'next/link';
 import { ArrowLeft, Lock, Server, CreditCard, Users, RefreshCw, FileCheck, ShieldCheck } from 'lucide-react';
 
 export const metadata = {
-  title: 'Segurança e Conformidade | Obrized',
-  description: 'Conheça nossos padrões de segurança, infraestrutura e conformidade.',
+  title: 'Segurança | Obrized',
+  description: 'Como o Obrized protege contas, senhas e dados.',
 };
 
 export default function SecurityPage() {
   const features = [
     {
       icon: Lock,
-      title: 'Criptografia de Ponta',
-      description: 'Todos os dados são criptografados em trânsito com TLS 1.3 e em repouso com AES-256, garantindo a proteção máxima de suas informações.'
+      title: 'Conexão e senhas',
+      description: 'O site é servido por HTTPS com HSTS. As senhas são armazenadas com hash (bcrypt) — nunca em texto puro.'
     },
     {
       icon: Server,
-      title: 'Infraestrutura em Nuvem',
-      description: 'Hospedado no GCP e Supabase com residência de dados no Canadá, garantindo baixa latência e conformidade local.'
+      title: 'Onde ficam os dados',
+      description: 'Seus registros ficam em um banco Postgres gerenciado (Supabase). O acesso ao banco é feito apenas pelo servidor da aplicação.'
     },
     {
       icon: CreditCard,
-      title: 'Segurança de Pagamentos',
-      description: 'Transações processadas de forma segura através da Stripe, com total conformidade ao padrão PCI-DSS nível 1.'
+      title: 'Pagamentos',
+      description: 'Os pagamentos com cartão são processados pela Stripe. O Obrized não armazena números de cartão.'
     },
     {
       icon: Users,
-      title: 'Controle de Acesso',
-      description: 'Gerenciamento rigoroso de sessões e Controle de Acesso Baseado em Funções (RBAC) para garantir que apenas pessoas autorizadas vejam seus dados.'
+      title: 'Isolamento por conta',
+      description: 'Cada consulta é filtrada pela conta autenticada, de modo que um usuário só acessa os próprios registros. O acesso a recursos de IA exige plano pago.'
     },
     {
       icon: RefreshCw,
-      title: 'Backup & Recuperação',
-      description: 'Backups diários automatizados com retenção de 30 dias e planos robustos de recuperação de desastres (DR).'
+      title: 'Recuperação de conta',
+      description: 'Links de redefinição de senha e de confirmação de e-mail são de uso único, expiram e são guardados apenas como hash.'
     },
     {
       icon: FileCheck,
-      title: 'Conformidade',
-      description: 'Projetado em conformidade com as leis canadenses PIPEDA e Construction Act, respeitando a privacidade e os regulamentos do setor.'
+      title: 'Uso de IA',
+      description: 'Ao usar recursos de IA, o conteúdo que você envia (textos, plantas, contratos) é processado pela API Gemini, do Google. Não envie dados que você não queira compartilhar com esse serviço.'
     }
   ];
 
@@ -52,9 +52,9 @@ export default function SecurityPage() {
           <div className="inline-flex items-center justify-center p-4 bg-amber-500/10 rounded-2xl mb-8 ring-1 ring-amber-500/20">
             <ShieldCheck className="w-10 h-10 text-amber-500" />
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-slate-100 mb-6 tracking-tight">Segurança e Conformidade</h1>
+          <h1 className="text-4xl md:text-6xl font-bold text-slate-100 mb-6 tracking-tight">Segurança</h1>
           <p className="text-slate-400 text-xl leading-relaxed">
-            A segurança dos dados da sua construtora é nossa prioridade número um. Construímos o Obrized com arquitetura de nível empresarial para garantir tranquilidade total.
+            Um resumo objetivo das medidas de segurança que o Obrized aplica hoje. O Obrized não possui, no momento, certificações de segurança de terceiros (como SOC 2 ou ISO 27001).
           </p>
         </header>
 
@@ -71,9 +71,9 @@ export default function SecurityPage() {
         </div>
 
         <section className="bg-gradient-to-br from-amber-500/10 to-orange-500/5 border border-amber-500/20 rounded-3xl p-10 md:p-16 text-center">
-          <h2 className="text-3xl font-bold text-slate-100 mb-6">Pronto para construir com segurança?</h2>
+          <h2 className="text-3xl font-bold text-slate-100 mb-6">Pronto para começar?</h2>
           <p className="text-slate-400 text-lg mb-8 max-w-2xl mx-auto">
-            Junte-se às construtoras canadenses que confiam no Obrized para gerenciar suas operações diárias com segurança de ponta.
+            Crie uma conta gratuita e organize seus projetos, materiais e recibos.
           </p>
           <Link href="/register" className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-semibold rounded-lg hover:from-amber-400 hover:to-orange-400 transition-all shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)]">
             Comece Gratuitamente

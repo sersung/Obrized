@@ -2,6 +2,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { compare } from "bcryptjs";
 import { supabase } from "@/lib/supabase";
 import type { NextAuthOptions } from "next-auth";
+import { rateLimit, clientIp } from "@/lib/ratelimit";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -11,13 +12,20 @@ export const authOptions: NextAuthOptions = {
         email:    { label: "Email",    type: "email"    },
         password: { label: "Password", type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, req) {
         if (!credentials?.email || !credentials?.password) return null;
+        const email = credentials.email.trim().toLowerCase();
+        const ip = clientIp((req?.headers ?? {}) as Record<string, string>);
+        const [byEmail, byIp] = await Promise.all([
+          rateLimit(`login:email:${email}`, 8, 15 * 60),
+          rateLimit(`login:ip:${ip}`, 40, 15 * 60),
+        ]);
+        if (!byEmail.ok || !byIp.ok) throw new Error("TOO_MANY_ATTEMPTS");
 
         const { data: user } = await supabase
           .from("profiles")
           .select("*")
-          .eq("email", credentials.email.trim().toLowerCase())
+          .eq("email", email)
           .single();
 
         if (!user?.password_hash) return null;

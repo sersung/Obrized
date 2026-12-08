@@ -279,6 +279,8 @@ export default function SchedulingPage() {
 
   return (
     <div className="space-y-6 animate-fade-in">
+      <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">Sample schedule with example data — shown for illustration. Your own projects are not connected to this view yet.</div>
+
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
@@ -302,8 +304,8 @@ export default function SchedulingPage() {
       {/* Project selector */}
       <div className="bg-white rounded-2xl border border-gray-100 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-sm">
         <div>
-          <h3 className="font-bold text-gray-900 text-base">Maple Ridge Condominium</h3>
-          <p className="text-xs text-gray-400 font-semibold mt-1">Toronto, ON · Jan 2025 – Oct 2025 · $1.2M</p>
+          <h3 className="font-bold text-gray-900 text-base">Sample Project</h3>
+          <p className="text-xs text-gray-400 font-semibold mt-1">Example data</p>
         </div>
         <div className="flex items-center gap-4">
           <div className="text-right">

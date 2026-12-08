@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { genAI, MODEL } from "@/lib/gemini";
 import { requireAi, recordAiUse } from "@/lib/plans";
+import { rateLimit, tooMany } from "@/lib/ratelimit";
 import { getServerSession, authOptions } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 import { toolDeclarations, toolLabels, runTool } from "@/lib/assistant-tools";
@@ -35,6 +36,8 @@ export async function POST(req: NextRequest) {
   const gate = await requireAi();
   if ("error" in gate) return gate.error;
   const email = gate.ent.email;
+  const rl = await rateLimit(`assistant:${email}`, 20, 60);
+  if (!rl.ok) return tooMany(rl.retryAfter);
 
   const { message } = await req.json().catch(() => ({}));
   const text = String(message ?? "").trim().slice(0, 4000);

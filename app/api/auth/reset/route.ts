@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
+import { rateLimit, clientIp, tooMany } from "@/lib/ratelimit";
 import { hash } from "bcryptjs";
 import { supabase } from "@/lib/supabase";
 import { consumeToken } from "@/lib/tokens";
 
 export async function POST(req: Request) {
+  const rl = await rateLimit(`reset:${clientIp(req.headers)}`, 10, 3600);
+  if (!rl.ok) return tooMany(rl.retryAfter);
   const { token, password } = await req.json().catch(() => ({}));
   if (typeof password !== "string" || password.length < 8)
     return NextResponse.json({ error: "A senha deve ter no mínimo 8 caracteres" }, { status: 400 });

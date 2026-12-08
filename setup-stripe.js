@@ -18,7 +18,7 @@ async function main() {
     console.log("\n1. Criando produto 'Obrized Starter' na Stripe...");
     const starterProduct = await stripe.products.create({
       name: "Obrized Starter",
-      description: "Plano Starter para subempreiteiros e specialty trades. Inclui 10 projetos e 30 análises de planta por IA.",
+      description: "Obrized Starter: até 25 projetos e assistente de IA (150 mensagens/mês).",
     });
     console.log(`✓ Produto criado com ID: ${starterProduct.id}`);
 
@@ -46,7 +46,7 @@ async function main() {
     console.log("\n2. Criando produto 'Obrized Pro' na Stripe...");
     const proProduct = await stripe.products.create({
       name: "Obrized Pro",
-      description: "Plano Pro para construtoras e GCs com recursos de conformidade avançados (COR, NBC) e IA ilimitada.",
+      description: "Obrized Pro: projetos ilimitados e assistente de IA (1.500 mensagens/mês).",
     });
     console.log(`✓ Produto criado com ID: ${proProduct.id}`);
 

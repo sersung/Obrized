@@ -35,7 +35,7 @@ export default function LoginPage() {
     setLoading(false);
 
     if (res?.error) {
-      setError("Email ou senha inválidos.");
+      setError(res.error === "TOO_MANY_ATTEMPTS" ? "Muitas tentativas. Aguarde 15 minutos e tente de novo." : "Email ou senha inválidos.");
     } else {
       router.push("/dashboard");
     }

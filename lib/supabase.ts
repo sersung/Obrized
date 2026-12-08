@@ -293,11 +293,20 @@ function getDb() {
       created_at TEXT DEFAULT (datetime('now'))
     );
 
+    CREATE TABLE IF NOT EXISTS rate_limits (
+      id TEXT PRIMARY KEY,
+      key TEXT NOT NULL UNIQUE,
+      count INTEGER DEFAULT 0,
+      reset_at TEXT NOT NULL,
+      created_at TEXT DEFAULT (datetime('now'))
+    );
+
     CREATE TABLE IF NOT EXISTS ai_usage (
       id TEXT PRIMARY KEY,
       user_email TEXT NOT NULL,
       month TEXT NOT NULL,
-      count INTEGER DEFAULT 0
+      count INTEGER DEFAULT 0,
+      created_at TEXT DEFAULT (datetime('now'))
     );
 
     CREATE TABLE IF NOT EXISTS time_entries (

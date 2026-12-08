@@ -51,3 +51,18 @@ Rode também `supabase/migrations/20260209_assistant_materials.sql`.
 - Configure `EMAIL_HOST/PORT/USER/PASS/FROM` e `NEXT_PUBLIC_APP_URL` (os links usam essa URL).
 - Com SMTP configurado, o assistente de IA exige e-mail confirmado. Sem SMTP o app não bloqueia (útil em dev, onde o link aparece no console).
 - Tokens: 256 bits, guardados com hash SHA-256, uso único (reset 1h, confirmação 24h).
+
+## Limite de tentativas
+Rode `supabase/migrations/20260211_rate_limits.sql`. Limites (janela fixa, guardados no banco): login 8/15 min por e-mail e 40/15 min por IP; cadastro e recuperação de senha 5/h por IP; assistente 20 mensagens/min por usuário.
+
+## Testes
+`npm test` (vitest; usa SQLite temporário): isolamento entre contas, limites do plano Free, cotas de IA, tokens de e-mail/senha, rate limit e ferramentas do assistente.
+
+## Stripe (passo a passo)
+1. `node setup-stripe.js sk_test_...` cria os produtos/preços e imprime os `STRIPE_PRICE_*` para a Vercel.
+2. Cadastre o webhook (`/api/stripe/webhook`) e copie o `STRIPE_WEBHOOK_SECRET`.
+3. Teste com cartão `4242 4242 4242 4242`: o plano deve mudar em `/settings` sem recarregar a página manualmente.
+Observação: assinatura com status diferente de `active` (ex.: `past_due`) é tratada como plano Free.
+
+## Conteúdo do site
+Todas as afirmações do site foram reduzidas ao que o produto faz hoje. Antes de divulgar, defina `NEXT_PUBLIC_CONTACT_EMAIL` (usado na política de privacidade) e revise `/terms` e `/privacy` com um profissional.
