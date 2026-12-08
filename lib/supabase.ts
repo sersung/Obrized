@@ -28,6 +28,8 @@ const JSON_COLS: Record<string, Set<string>> = {
   jobs:           new Set([]),
   team_members:   new Set([]),
   time_entries:   new Set([]),
+  projects:       new Set([]),
+  receipts:       new Set([]),
 };
 
 // ─── Lazy SQLite singleton ────────────────────────────────────────────────────
@@ -211,6 +213,38 @@ function getDb() {
       created_at TEXT DEFAULT (datetime('now'))
     );
 
+    CREATE TABLE IF NOT EXISTS projects (
+      id TEXT PRIMARY KEY,
+      user_email TEXT NOT NULL,
+      client_id TEXT DEFAULT '',
+      client_name TEXT DEFAULT '',
+      name TEXT NOT NULL DEFAULT '',
+      address TEXT DEFAULT '',
+      status TEXT DEFAULT 'planning',
+      budget REAL DEFAULT 0,
+      start_date TEXT,
+      end_date TEXT,
+      progress INTEGER DEFAULT 0,
+      notes TEXT DEFAULT '',
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS receipts (
+      id TEXT PRIMARY KEY,
+      user_email TEXT NOT NULL,
+      project_id TEXT DEFAULT '',
+      project_name TEXT DEFAULT '',
+      vendor TEXT DEFAULT '',
+      category TEXT DEFAULT 'Materials',
+      amount REAL DEFAULT 0,
+      tax REAL DEFAULT 0,
+      receipt_date TEXT,
+      status TEXT DEFAULT 'pending',
+      notes TEXT DEFAULT '',
+      created_at TEXT DEFAULT (datetime('now'))
+    );
+
     CREATE TABLE IF NOT EXISTS time_entries (
       id TEXT PRIMARY KEY,
       user_email TEXT NOT NULL,
@@ -234,7 +268,7 @@ function getDb() {
 
   // Seed default demo profile if empty
   const profileCount = (_db.prepare("SELECT COUNT(*) as c FROM profiles").get() as any).c;
-  if (profileCount === 0) {
+  if (profileCount === 0 && process.env.NODE_ENV !== "production") {
     _db.prepare(`
       INSERT INTO profiles (id, email, name, company, password_hash, provider, plan_name, billing_cycle, subscription_status)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -461,9 +495,23 @@ class SQLiteQueryBuilder {
 
 // ─── Public supabase export ───────────────────────────────────────────────────
 
-export const supabase = {
-  from: (tableName: string) => new SQLiteQueryBuilder(tableName),
-};
+// Produção (Vercel): Supabase Postgres quando SUPABASE_URL + SUPABASE_SERVICE_KEY existem.
+// Local / VPS sem Supabase: fallback para SQLite (.data/obrized.db).
+// Todas as rotas de API filtram por user_email/owner_email no servidor.
+const usePostgres = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY);
+
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const _pg = usePostgres
+  ? require("@supabase/supabase-js").createClient(
+      process.env.SUPABASE_URL as string,
+      process.env.SUPABASE_SERVICE_KEY as string,
+      { auth: { persistSession: false, autoRefreshToken: false } },
+    )
+  : null;
+
+export const supabase: { from: (tableName: string) => any } = _pg
+  ? { from: (tableName: string) => _pg.from(tableName) }
+  : { from: (tableName: string) => new SQLiteQueryBuilder(tableName) };
 
 // ─── Types (unchanged from original) ─────────────────────────────────────────
 

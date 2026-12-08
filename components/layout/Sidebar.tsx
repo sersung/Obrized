@@ -21,6 +21,8 @@ import {
   Briefcase,
   BarChart2,
   UserCog,
+  FolderKanban,
+  Receipt,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations, Language } from "@/lib/translations";
@@ -52,10 +54,12 @@ export default function Sidebar({ onClose, mobile = false }: SidebarProps) {
   const navItems = [
     { href: "/dashboard",  icon: LayoutDashboard, label: t("dashboard") },
     { href: "/clients",    icon: Users,            label: "Clients" },
+    { href: "/projects",   icon: FolderKanban,     label: "Projects" },
     { href: "/jobs",       icon: Briefcase,        label: "Jobs" },
     { href: "/team",       icon: UserCog,          label: "Team" },
     { href: "/estimating", icon: Calculator,       label: t("estimating") },
     { href: "/quotes",     icon: ClipboardList,    label: "Quotes" },
+    { href: "/receipts",   icon: Receipt,          label: "Receipts" },
     { href: "/payments",   icon: DollarSign,       label: t("payments") },
     { href: "/contracts",  icon: FileText,         label: t("contracts") },
     { href: "/safety",     icon: ShieldCheck,      label: t("safety") },
