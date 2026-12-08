@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     }
 
     const email = session.user.email;
-    const isMock = !process.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY === "mock_key" || process.env.STRIPE_SECRET_KEY === "" || process.env.STRIPE_SECRET_KEY === "sk_test_dummy";
+    const isMock = process.env.NODE_ENV !== "production" && (!process.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY === "mock_key" || process.env.STRIPE_SECRET_KEY === "" || process.env.STRIPE_SECRET_KEY === "sk_test_dummy");
 
     if (isMock) {
       // Offline Mock Checkout Flow

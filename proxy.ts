@@ -12,6 +12,8 @@ export const config = {
     "/clients(.*)",
     "/jobs(.*)",
     "/projects(.*)",
+    "/assistant(.*)",
+    "/materials(.*)",
     "/receipts(.*)",
     "/team(.*)",
     "/estimating(.*)",

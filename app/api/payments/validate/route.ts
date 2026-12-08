@@ -1,8 +1,12 @@
+import { requireAi, recordAiUse } from "@/lib/plans";
 import { NextRequest, NextResponse } from "next/server";
 import { genAI, MODEL, FunctionCallingMode } from "@/lib/gemini";
 import { PAYMENTS_SYSTEM_PROMPT, PAYMENTS_USER_PROMPT } from "@/lib/prompts/payments";
 
 export async function POST(req: NextRequest) {
+  const gate = await requireAi();
+  if ("error" in gate) return gate.error;
+  await recordAiUse(gate.ent.email);
   const body = await req.json();
   const {
     province,

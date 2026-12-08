@@ -31,7 +31,7 @@ export default function SettingsPage() {
   const [activeTab, setActiveTab] = useState<"profile" | "rates" | "language" | "plan">("profile");
 
   // Plan management states
-  const [currentPlan, setCurrentPlan] = useState<"Free" | "Starter" | "Pro">("Starter");
+  const [currentPlan, setCurrentPlan] = useState<"Free" | "Starter" | "Pro">("Free");
   const [currentBilling, setCurrentBilling] = useState<"monthly" | "annually">("monthly");
   const [loading, setLoading] = useState(false);
 
@@ -62,6 +62,11 @@ export default function SettingsPage() {
 
     const savedEmail = localStorage.getItem("obrized_email");
     if (savedEmail) setEmail(savedEmail);
+
+    // O plano real vem do servidor (nunca confiar no localStorage)
+    fetch("/api/plan").then((r) => (r.ok ? r.json() : null)).then((p) => {
+      if (p?.plan) { setCurrentPlan(p.plan); localStorage.setItem("obrized_plan", p.plan); }
+    }).catch(() => {});
   }, []);
 
   // Handle URL query parameters for Stripe checkout/portal redirects

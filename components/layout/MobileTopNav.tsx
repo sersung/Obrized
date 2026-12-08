@@ -24,6 +24,8 @@ import {
   BarChart2,
   UserCog,
   FolderKanban,
+  Package,
+  Bot,
   Receipt,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -47,11 +49,13 @@ export default function MobileTopNav() {
   const navItems = [
     { href: "/dashboard",  icon: LayoutDashboard, label: t("dashboard") },
     { href: "/clients",    icon: Users,            label: "Clients" },
+    { href: "/assistant",  icon: Bot,             label: "Assistant" },
     { href: "/projects",   icon: FolderKanban,     label: "Projects" },
     { href: "/jobs",       icon: Briefcase,        label: "Jobs" },
     { href: "/team",       icon: UserCog,          label: "Team" },
     { href: "/estimating", icon: Calculator,       label: t("estimating") },
     { href: "/quotes",     icon: ClipboardList,    label: "Quotes" },
+    { href: "/materials",  icon: Package,         label: "Materials" },
     { href: "/receipts",   icon: Receipt,          label: "Receipts" },
     { href: "/payments",   icon: DollarSign,       label: t("payments") },
     { href: "/contracts",  icon: FileText,         label: t("contracts") },
@@ -65,6 +69,8 @@ export default function MobileTopNav() {
     "/dashboard":    t("dashboard"),
     "/clients":      "Clients",
     "/clients/new":  "New Client",
+    "/assistant":    "Assistant",
+    "/materials":    "Materials",
     "/projects":     "Projects",
     "/receipts":     "Receipts",
     "/jobs":         "Jobs",

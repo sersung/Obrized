@@ -34,3 +34,14 @@ Importe o repositório na Vercel (framework Next.js) e faça o deploy. Alternati
 - [ ] Cadastro → login → criar cliente/projeto/recibo em produção
 - [ ] Checkout Stripe de teste + webhook recebido
 - [ ] Domínio + HTTPS, páginas /terms e /privacy revisadas
+
+## Planos e limites (fonte: `lib/plans.ts`)
+| Plano | Assistente IA e rotas de IA | Mensagens IA/mês | Projetos |
+|---|---|---|---|
+| Free | bloqueado (402) | 0 | 3 |
+| Starter | liberado | 150 | 25 |
+| Pro | liberado | 1500 | ilimitado |
+
+Free mantém: levantamento de materiais manual (`/materials`), recibos, projetos, clientes, jobs, orçamentos.
+O plano é lido do banco (`profiles`) no servidor. Em produção o checkout "mock" é desativado: sem `STRIPE_SECRET_KEY` ninguém consegue assinar.
+Rode também `supabase/migrations/20260209_assistant_materials.sql`.

@@ -29,6 +29,8 @@ const JSON_COLS: Record<string, Set<string>> = {
   team_members:   new Set([]),
   time_entries:   new Set([]),
   projects:       new Set([]),
+  material_lists: new Set(["items"]),
+  assistant_messages: new Set(["tool_calls"]),
   receipts:       new Set([]),
 };
 
@@ -245,6 +247,49 @@ function getDb() {
       created_at TEXT DEFAULT (datetime('now'))
     );
 
+    CREATE TABLE IF NOT EXISTS material_lists (
+      id TEXT PRIMARY KEY,
+      user_email TEXT NOT NULL,
+      project_id TEXT DEFAULT '',
+      project_name TEXT DEFAULT '',
+      title TEXT DEFAULT '',
+      source TEXT DEFAULT 'manual',
+      status TEXT DEFAULT 'draft',
+      items TEXT DEFAULT '[]',
+      total REAL DEFAULT 0,
+      notes TEXT DEFAULT '',
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS assistant_profiles (
+      id TEXT PRIMARY KEY,
+      user_email TEXT NOT NULL UNIQUE,
+      trade TEXT DEFAULT '',
+      province TEXT DEFAULT '',
+      services TEXT DEFAULT '',
+      typical_projects TEXT DEFAULT '',
+      preferences TEXT DEFAULT '',
+      onboarded INTEGER DEFAULT 0,
+      updated_at TEXT DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS assistant_messages (
+      id TEXT PRIMARY KEY,
+      user_email TEXT NOT NULL,
+      role TEXT NOT NULL,
+      content TEXT DEFAULT '',
+      tool_calls TEXT DEFAULT 'null',
+      created_at TEXT DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS ai_usage (
+      id TEXT PRIMARY KEY,
+      user_email TEXT NOT NULL,
+      month TEXT NOT NULL,
+      count INTEGER DEFAULT 0
+    );
+
     CREATE TABLE IF NOT EXISTS time_entries (
       id TEXT PRIMARY KEY,
       user_email TEXT NOT NULL,
@@ -311,7 +356,7 @@ function deserializeRow(tableName: string, row: Record<string, any>): Record<str
     if (jsonCols.has(k) && typeof v === "string") {
       try { result[k] = JSON.parse(v); } catch { result[k] = v; }
     } else if (k === "is_proper" || k === "wsib_uploaded" || k === "lien_waiver_uploaded" ||
-               k === "include_collection_clause" || k === "include_lien_clause") {
+               k === "onboarded" || k === "include_collection_clause" || k === "include_lien_clause") {
       result[k] = Boolean(v);
     } else {
       result[k] = v;

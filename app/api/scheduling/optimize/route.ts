@@ -1,8 +1,12 @@
+import { requireAi, recordAiUse } from "@/lib/plans";
 import { NextRequest, NextResponse } from "next/server";
 import { genAI, MODEL, FunctionCallingMode } from "@/lib/gemini";
 import { SCHEDULING_SYSTEM_PROMPT, SCHEDULING_USER_PROMPT } from "@/lib/prompts/scheduling";
 
 export async function POST(req: NextRequest) {
+  const gate = await requireAi();
+  if ("error" in gate) return gate.error;
+  await recordAiUse(gate.ent.email);
   const body = await req.json();
   const { tasks, delayedTaskId, delayDays } = body;
 
